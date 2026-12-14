@@ -1,0 +1,443 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project-lightpath.github.io/vpe-schemas/schemas/assessment-result/1.0/schema.json",
+  "title": "VPE AssessmentResult",
+  "description": "Per-(application, profile, CVE) verdict published by VPE. Unknown fields are allowed for additive compatibility.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schemaVersion",
+    "application",
+    "revision",
+    "artifactDigest",
+    "profile",
+    "cve",
+    "advisoryDigest",
+    "policyDigest",
+    "status",
+    "certainty",
+    "abstainedFacts",
+    "coverage",
+    "inputs",
+    "appliedRules",
+    "evidence",
+    "limitations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "application": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 253
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "artifactDigest": {
+      "$ref": "#/$defs/digest"
+    },
+    "profile": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "cve": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "advisoryDigest": {
+      "$ref": "#/$defs/digest"
+    },
+    "policyDigest": {
+      "$ref": "#/$defs/digest"
+    },
+    "status": {
+      "enum": [
+        "known_affected",
+        "known_not_affected",
+        "under_investigation"
+      ]
+    },
+    "priority": {
+      "enum": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "certainty": {
+      "$ref": "#/$defs/certainty"
+    },
+    "abstainedFacts": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "coverage": {
+      "$ref": "#/$defs/coverage"
+    },
+    "inputs": {
+      "$ref": "#/$defs/inputs"
+    },
+    "appliedRules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidenceRef"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "contextDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "coverage": {
+      "enum": [
+        "complete",
+        "partial",
+        "unknown"
+      ]
+    },
+    "certainty": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "definite",
+        "possible",
+        "unresolved"
+      ],
+      "properties": {
+        "definite": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "possible": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unresolved": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "severity": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "advisoryDigest",
+        "cve"
+      ],
+      "properties": {
+        "band": {
+          "enum": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "vector": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceLabel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "advisoryDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "cve": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "severity",
+        "certainty",
+        "coverage",
+        "scope"
+      ],
+      "properties": {
+        "severity": {
+          "$ref": "#/$defs/severity"
+        },
+        "certainty": {
+          "$ref": "#/$defs/certainty"
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "vexStatus": {
+          "enum": [
+            "affected",
+            "not_affected",
+            "fixed",
+            "under_investigation"
+          ]
+        },
+        "composition": {
+          "$ref": "#/$defs/composition"
+        }
+      }
+    },
+    "composition": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "chains",
+        "definite",
+        "possible"
+      ],
+      "properties": {
+        "chains": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/compositionChain"
+          }
+        },
+        "definite": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "possible": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "compositionChain": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "symbol",
+        "descriptorStatus",
+        "rootCertainty",
+        "grade",
+        "certainty",
+        "edgeCount",
+        "hops"
+      ],
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "descriptor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "descriptorStatus": {
+          "enum": [
+            "confirmed",
+            "unconfirmed"
+          ]
+        },
+        "rootCertainty": {
+          "enum": [
+            "definite",
+            "possible"
+          ]
+        },
+        "grade": {
+          "enum": [
+            "proven_by_composition",
+            "unique_candidate_wiring"
+          ]
+        },
+        "certainty": {
+          "enum": [
+            "definite",
+            "possible"
+          ]
+        },
+        "edgeCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hops": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/compositionHop"
+          }
+        }
+      }
+    },
+    "compositionHop": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "edgeFactId",
+        "edgeCertainty",
+        "wiringFactIds",
+        "delegationFactIds"
+      ],
+      "properties": {
+        "edgeFactId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "edgeCertainty": {
+          "enum": [
+            "definite",
+            "possible"
+          ]
+        },
+        "wiringFactIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          }
+        },
+        "delegationFactIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          }
+        }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id",
+        "inputs"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^vpe\\.[a-z0-9_]+(\\.[a-z0-9_]+)*$"
+        },
+        "inputs": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "evidenceRef": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "kind",
+        "digest",
+        "reference"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "AnalysisContext",
+            "GraphEvidenceReport",
+            "PathWitnessAttestation",
+            "ManifestResolution",
+            "AssessmentResult",
+            "DownstreamImpactReport",
+            "CsafVexDocument"
+          ]
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "mediaType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "subjectDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "application": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 253
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "profile": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "contextDigest": {
+          "$ref": "#/$defs/contextDigest"
+        },
+        "vulnerabilityIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "advisoryDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "policyDigest": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    }
+  }
+}

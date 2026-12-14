@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0",
+  "application": "orders",
+  "revision": "0123456789abcdef0123456789abcdef01234567",
+  "artifactDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "profile": "2222222222222222222222222222222222222222222222222222222222222222",
+  "cve": "CVE-2026-1111",
+  "advisoryDigest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+  "policyDigest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+  "status": "under_investigation",
+  "priority": "high",
+  "certainty": {
+    "definite": 0,
+    "possible": 1,
+    "unresolved": 0
+  },
+  "abstainedFacts": 0,
+  "coverage": "complete",
+  "inputs": {
+    "severity": {
+      "band": "high",
+      "score": 8.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "sourceLabel": "redhat",
+      "observedAt": "2026-12-14T00:00:00Z",
+      "advisoryDigest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "cve": "CVE-2026-1111"
+    },
+    "certainty": {
+      "definite": 0,
+      "possible": 1,
+      "unresolved": 0
+    },
+    "coverage": "complete",
+    "scope": "production",
+    "vexStatus": "affected",
+    "composition": {
+      "definite": 0,
+      "possible": 1,
+      "chains": [
+        {
+          "symbol": "org.springframework.data.jpa.repository.support.SimpleJpaRepository#save",
+          "descriptorStatus": "confirmed",
+          "rootCertainty": "possible",
+          "grade": "unique_candidate_wiring",
+          "certainty": "possible",
+          "edgeCount": 1,
+          "hops": [
+            {
+              "edgeFactId": "sootup-call-1",
+              "edgeCertainty": "possible",
+              "wiringFactIds": ["wiring-1"],
+              "delegationFactIds": ["delegation-1"]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "appliedRules": [
+    {
+      "id": "vpe.reach.possible",
+      "inputs": {
+        "possible": 1
+      }
+    }
+  ],
+  "evidence": [],
+  "limitations": [
+    "reachability is possible but not definite; a positive verdict needs a definite path"
+  ]
+}
